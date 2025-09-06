@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>塔羅占卜 - 探索內心的智慧</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #0f0f23, #1a1a2e, #16213e);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* Light Mode Styles */
+        body.light-mode {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef, #dee2e6);
+            color: #212529;
+        }
+
+        body.light-mode .title {
+            background: linear-gradient(45deg, #212529, #495057);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        body.light-mode .subtitle {
+            color: #6c757d;
+        }
+
+        body.light-mode .welcome-text {
+            color: #212529;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        body.light-mode .question-title {
+            color: #6c757d;
+        }
+
+        body.light-mode .question-input {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            color: #212529;
+        }
+
+        body.light-mode .question-input:focus {
+            border-color: rgba(0, 0, 0, 0.4);
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        body.light-mode .question-input::placeholder {
+            color: rgba(108, 117, 125, 0.7);
+        }
+
+        body.light-mode .draw-button {
+            background: linear-gradient(45deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.05));
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            color: #212529;
+        }
+
+        body.light-mode .draw-button:hover {
+            background: linear-gradient(45deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.1));
+        }
+
+        body.light-mode .card {
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid rgba(0, 0, 0, 0.1);
+        }
+
+        body.light-mode .card.revealed {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: rgba(0, 0, 0, 0.2);
+        }
+
+        body.light-mode .card-name {
+            color: #212529;
+        }
+
+        body.light-mode .card-meaning {
+            color: #6c757d;
+        }
+
+        body.light-mode .result-card {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        body.light-mode .result-text {
+            color: #212529;
+        }
+
+        body.light-mode .new-reading-button {
+            background: rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            color: #212529;
+        }
+
+        body.light-mode .new-reading-button:hover {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 50px 0;
+            position: relative;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        body.light-mode .theme-toggle {
+            background: rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            color: #212529;
+        }
+
+        body.light-mode .theme-toggle:hover {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .title {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.3);
+            background: linear-gradient(45deg, #fff, #b8c5d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #b8c5d1;
+            font-style: italic;
+        }
+
+        .welcome-section {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .welcome-text {
+            font-size: 1.5rem;
+            line-height: 2;
+            margin-bottom: 50px;
+            font-style: italic;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.2);
+        }
+
+        .draw-button {
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            padding: 18px 40px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .draw-button:hover {
+            transform: scale(1.05);
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.2));
+        }
+
+        .question-section {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .question-title {
+            font-size: 1.3rem;
+            color: #b8c5d1;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .question-input {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 15px;
+            color: white;
+            font-size: 1rem;
+            font-family: 'Microsoft YaHei', sans-serif;
+            resize: vertical;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .question-input:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .question-input::placeholder {
+            color: rgba(184, 197, 209, 0.7);
+        }
+
+        .drawing-section {
+            text-align: center;
+            padding: 80px 0;
+            display: none;
+        }
+
+        .drawing-text {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .loading-cards {
+            display: flex;
+            justify-content: space-around;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .loading-card {
+            width: 80px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            animation: cardFlip 1.5s infinite;
+        }
+
+        .loading-card:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .loading-card:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes cardFlip {
+            0%, 100% { transform: rotateY(0deg) scale(1); }
+            50% { transform: rotateY(180deg) scale(1.1); }
+        }
+
+        .cards-section {
+            padding: 40px 0;
+            display: none;
+        }
+
+        .cards-title {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .cards-container {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            width: 100px;
+            height: 150px;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.8s ease;
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .card.revealed {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: scale(1.05);
+        }
+
+        .card-front {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .card-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+
+        .card-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .card-meaning {
+            font-size: 0.8rem;
+            color: #b8c5d1;
+            text-align: center;
+        }
+
+        .card-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+        }
+
+        .card-back-emoji {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .card-back-text {
+            font-size: 0.9rem;
+            color: #b8c5d1;
+            font-weight: 500;
+        }
+
+        .result-section {
+            padding: 40px 0;
+            display: none;
+        }
+
+        .result-title {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .result-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .result-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        .ad-banner {
+            background: linear-gradient(45deg, rgba(255, 215, 0, 0.1), rgba(255, 165, 0, 0.1));
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .ad-banner:hover {
+            background: linear-gradient(45deg, rgba(255, 215, 0, 0.2), rgba(255, 165, 0, 0.2));
+        }
+
+        .ad-text {
+            color: #FFD700;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .new-reading-button {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 25px;
+            padding: 15px 30px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .new-reading-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .detailed-analysis-button {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            border: none;
+            border-radius: 25px;
+            padding: 15px 30px;
+            color: #000;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 20px auto;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .detailed-analysis-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Detailed Analysis Page Styles */
+        .analysis-page {
+            display: none;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .analysis-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .analysis-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .analysis-subtitle {
+            font-size: 1.2rem;
+            color: #b8c5d1;
+            font-style: italic;
+        }
+
+        .ad-container {
+            background: linear-gradient(45deg, rgba(255, 215, 0, 0.1), rgba(255, 165, 0, 0.1));
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .ad-content {
+            color: #FFD700;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .ad-placeholder {
+            background: rgba(255, 215, 0, 0.2);
+            border: 2px dashed rgba(255, 215, 0, 0.5);
+            border-radius: 10px;
+            padding: 40px;
+            margin: 20px 0;
+            color: #FFD700;
+            font-size: 1.2rem;
+        }
+
+        .subscription-section {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .subscription-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #FFD700;
+        }
+
+        .subscription-benefits {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .subscription-benefits li {
+            padding: 8px 0;
+            color: #b8c5d1;
+        }
+
+        .subscription-benefits li:before {
+            content: "✨ ";
+            margin-right: 8px;
+        }
+
+        .subscribe-button {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            border: none;
+            border-radius: 25px;
+            padding: 15px 40px;
+            color: #000;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 15px 10px;
+        }
+
+        .subscribe-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .back-button {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 25px;
+            padding: 12px 25px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 20px 0;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* Light mode adjustments for new elements */
+        body.light-mode .analysis-subtitle {
+            color: #6c757d;
+        }
+
+        body.light-mode .subscription-section {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        body.light-mode .subscription-benefits li {
+            color: #6c757d;
+        }
+
+        body.light-mode .back-button {
+            background: rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            color: #212529;
+        }
+
+        body.light-mode .back-button:hover {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        /* Language Selector Styles */
+        .language-selector {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            font-size: 0.9rem;
+            z-index: 1000;
+        }
+
+        .language-selector:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .dropdown-arrow {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .language-selector.open .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .language-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 10px 0;
+            margin-top: 5px;
+            min-width: 150px;
+            display: none;
+            z-index: 1001;
+        }
+
+        .language-menu.show {
+            display: block;
+        }
+
+        .language-option {
+            padding: 10px 15px;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .language-option:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .language-option.active {
+            background: rgba(255, 215, 0, 0.2);
+            color: #FFD700;
+        }
+
+        body.light-mode .language-selector {
+            background: rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            color: #212529;
+        }
+
+        body.light-mode .language-selector:hover {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        body.light-mode .language-menu {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(0, 0, 0, 0.2);
+        }
+
+        body.light-mode .language-option {
+            color: #212529;
+        }
+
+        body.light-mode .language-option:hover {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        body.light-mode .language-option.active {
+            background: rgba(255, 215, 0, 0.2);
+            color: #FFD700;
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2rem;
+            }
+            
+            .cards-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .card {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="theme-toggle" onclick="toggleTheme()">
+                <span id="themeIcon">🌙</span>
+                <span id="themeText">深色模式</span>
+            </div>
+            <div class="language-selector" onclick="toggleLanguageMenu()">
+                <span id="languageIcon">🌍</span>
+                <span id="languageText">中文</span>
+                <span class="dropdown-arrow">▼</span>
+                <div class="language-menu" id="languageMenu">
+                    <div class="language-option active" onclick="changeLanguage('zh')">
+                        🇨🇳 中文
+                    </div>
+                    <div class="language-option" onclick="changeLanguage('en')">
+                        🇺🇸 English
+                    </div>
+                    <div class="language-option" onclick="changeLanguage('ja')">
+                        🇯🇵 日本語
+                    </div>
+                    <div class="language-option" onclick="changeLanguage('ko')">
+                        🇰🇷 한국어
+                    </div>
+                    <div class="language-option" onclick="changeLanguage('es')">
+                        🇪🇸 Español
+                    </div>
+                    <div class="language-option" onclick="changeLanguage('fr')">
+                        🇫🇷 Français
+                    </div>
+                    <div class="language-option" onclick="changeLanguage('de')">
+                        🇩🇪 Deutsch
+                    </div>
+                    <div class="language-option" onclick="changeLanguage('pt')">
+                        🇧🇷 Português
+                    </div>
+                    <div class="language-option" onclick="changeLanguage('vi')">
+                        🇻🇳 Tiếng Việt
+                    </div>
+                    <div class="language-option" onclick="changeLanguage('id')">
+                        🇮🇩 Bahasa Indonesia
+                    </div>
+                    <div class="language-option" onclick="changeLanguage('th')">
+                        🇹🇭 ไทย
+                    </div>
+                </div>
+            </div>
+            <h1 class="title" id="appTitle">塔羅占卜</h1>
+            <p class="subtitle" id="appSubtitle">探索內心的智慧</p>
+        </div>
+
+        <div class="welcome-section" id="welcomeSection">
+            <p class="welcome-text">
+                在靜謐的夜晚<br>
+                讓古老的智慧為你指引方向<br>
+                三張牌，三種啟示
+            </p>
+            
+            <div class="question-section">
+                <h3 class="question-title">請在心中默念你的問題，然後輸入：</h3>
+                <textarea 
+                    class="question-input" 
+                    id="questionInput" 
+                    placeholder="例如：我這次面試會順利嗎？我的感情會有新的發展嗎？我應該換工作嗎？"
+                    rows="3"
+                ></textarea>
+                <button class="draw-button" onclick="startReading()">
+                    ✨ 開始占卜
+                </button>
+            </div>
+        </div>
+
+        <div class="drawing-section" id="drawingSection">
+            <p class="drawing-text">正在為你抽取牌卡...</p>
+            <div class="loading-cards">
+                <div class="loading-card">🔮</div>
+                <div class="loading-card">🔮</div>
+                <div class="loading-card">🔮</div>
+            </div>
+        </div>
+
+        <div class="cards-section" id="cardsSection">
+            <h2 class="cards-title">你的牌卡</h2>
+            <div class="cards-container" id="cardsContainer">
+                <!-- 卡片將在這裡動態生成 -->
+            </div>
+        </div>
+
+        <div class="result-section" id="resultSection">
+            <h2 class="result-title">占卜結果</h2>
+            <div class="result-card">
+                <p class="result-text" id="resultText"></p>
+            </div>
+            
+            <div class="ad-banner" onclick="handleAdClick()">
+                <span>⭐</span>
+                <span class="ad-text">解鎖更多塔羅牌解讀</span>
+                <span>▶</span>
+            </div>
+            
+            <button class="detailed-analysis-button" onclick="showDetailedAnalysis()">
+                📖 查看詳細解析
+            </button>
+            
+            <button class="new-reading-button" onclick="resetApp()">
+                重新占卜
+            </button>
+        </div>
+
+        <!-- Detailed Analysis Page -->
+        <div class="analysis-page" id="analysisPage">
+            <div class="analysis-header">
+                <h1 class="analysis-title">詳細解析</h1>
+                <p class="analysis-subtitle">深入探索塔羅牌的智慧</p>
+            </div>
+
+            <!-- Ad Container -->
+            <div class="ad-container">
+                <div class="ad-content">📺 廣告區域</div>
+                <div class="ad-placeholder">
+                    這裡將顯示廣告內容<br>
+                    (AdMob, Google Ads 等)
+                </div>
+            </div>
+
+            <!-- Detailed Analysis Content -->
+            <div class="result-card">
+                <h3 style="color: #FFD700; margin-bottom: 20px;">🔮 深度解讀</h3>
+                <div id="detailedAnalysisText"></div>
+            </div>
+
+            <!-- Subscription Section -->
+            <div class="subscription-section">
+                <h3 class="subscription-title">💎 升級到 Premium</h3>
+                <p style="margin-bottom: 20px; color: #b8c5d1;">解鎖更多功能，享受無廣告體驗</p>
+                
+                <ul class="subscription-benefits">
+                    <li>無廣告干擾的純淨體驗</li>
+                    <li>更多塔羅牌牌組選擇</li>
+                    <li>個人化解讀歷史記錄</li>
+                    <li>每日運勢推送</li>
+                    <li>專業占卜師一對一諮詢</li>
+                </ul>
+
+                <button class="subscribe-button" onclick="handleSubscription()">
+                    💳 立即訂閱 - $9.99/月
+                </button>
+                <button class="subscribe-button" onclick="handleSubscription()">
+                    💎 年費優惠 - $99.99/年
+                </button>
+            </div>
+
+            <button class="back-button" onclick="backToMain()">
+                ← 返回主頁
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 塔羅牌數據
+        const tarotCards = [
+            { id: 1, name: '愚者', meaning: '新的開始', image: '🃏', element: '風', description: '代表新的冒險和無限的可能性' },
+            { id: 2, name: '魔術師', meaning: '意志力', image: '🎩', element: '火', description: '擁有實現目標的能力和技巧' },
+            { id: 3, name: '女祭司', meaning: '直覺', image: '🌙', element: '水', description: '內在智慧和潛意識的指引' },
+            { id: 4, name: '皇后', meaning: '豐盛', image: '👑', element: '土', description: '創造力和母性的力量' },
+            { id: 5, name: '皇帝', meaning: '權威', image: '🏛️', element: '火', description: '結構、秩序和領導力' },
+            { id: 6, name: '教皇', meaning: '傳統', image: '⛪', element: '土', description: '精神指導和傳統智慧' },
+            { id: 7, name: '戀人', meaning: '愛情', image: '💕', element: '風', description: '關係、選擇和和諧' },
+            { id: 8, name: '戰車', meaning: '勝利', image: '🏎️', element: '水', description: '意志力和決心的勝利' },
+            { id: 9, name: '力量', meaning: '勇氣', image: '💪', element: '火', description: '內在力量和溫柔的控制' },
+            { id: 10, name: '隱者', meaning: '內省', image: '🕯️', element: '土', description: '尋求真理和內在指引' },
+            { id: 11, name: '命運之輪', meaning: '變化', image: '🎡', element: '風', description: '命運的轉變和循環' },
+            { id: 12, name: '正義', meaning: '平衡', image: '⚖️', element: '風', description: '公平、真理和因果' },
+            { id: 13, name: '倒吊人', meaning: '犧牲', image: '🙃', element: '水', description: '不同的觀點和犧牲' },
+            { id: 14, name: '死神', meaning: '轉變', image: '💀', element: '水', description: '結束和新的開始' },
+            { id: 15, name: '節制', meaning: '平衡', image: '🍷', element: '火', description: '平衡、調和和耐心' },
+            { id: 16, name: '惡魔', meaning: '束縛', image: '😈', element: '土', description: '物質束縛和誘惑' },
+            { id: 17, name: '塔', meaning: '破壞', image: '🗼', element: '火', description: '突然的變化和覺醒' },
+            { id: 18, name: '星星', meaning: '希望', image: '⭐', element: '風', description: '希望、靈感和指引' },
+            { id: 19, name: '月亮', meaning: '幻覺', image: '🌙', element: '水', description: '潛意識和幻覺' },
+            { id: 20, name: '太陽', meaning: '成功', image: '☀️', element: '火', description: '快樂、成功和活力' },
+            { id: 21, name: '審判', meaning: '重生', image: '📯', element: '火', description: '覺醒和新的開始' },
+            { id: 22, name: '世界', meaning: '完成', image: '🌍', element: '土', description: '完成、成就和旅行' }
+        ];
+
+        let selectedCards = [];
+        let revealedCards = [];
+        let userQuestion = '';
+        let isLightMode = false;
+        let currentLanguage = 'zh';
+
+        // 多語言文本配置
+        const translations = {
+            zh: {
+                appTitle: '塔羅占卜',
+                appSubtitle: '探索內心的智慧',
+                welcomeText: '在靜謐的夜晚<br>讓古老的智慧為你指引方向<br>三張牌，三種啟示',
+                questionTitle: '請在心中默念你的問題，然後輸入：',
+                questionPlaceholder: '例如：我這次面試會順利嗎？我的感情會有新的發展嗎？我應該換工作嗎？',
+                startButton: '✨ 開始占卜',
+                drawingText: '正在為你抽取牌卡...',
+                cardsTitle: '你的牌卡',
+                resultTitle: '占卜結果',
+                adText: '解鎖更多塔羅牌解讀',
+                detailedAnalysisButton: '📖 查看詳細解析',
+                newReadingButton: '重新占卜',
+                analysisTitle: '詳細解析',
+                analysisSubtitle: '深入探索塔羅牌的智慧',
+                adContent: '📺 廣告區域',
+                adPlaceholder: '這裡將顯示廣告內容<br>(AdMob, Google Ads 等)',
+                subscriptionTitle: '💎 升級到 Premium',
+                subscriptionSubtitle: '解鎖更多功能，享受無廣告體驗',
+                benefits: [
+                    '無廣告干擾的純淨體驗',
+                    '更多塔羅牌牌組選擇',
+                    '個人化解讀歷史記錄',
+                    '每日運勢推送',
+                    '專業占卜師一對一諮詢'
+                ],
+                subscribeMonthly: '💳 立即訂閱 - $9.99/月',
+                subscribeYearly: '💎 年費優惠 - $99.99/年',
+                backButton: '← 返回主頁',
+                themeText: '深色模式'
+            },
+            en: {
+                appTitle: 'Tarot Reading',
+                appSubtitle: 'Explore Inner Wisdom',
+                welcomeText: 'In the quiet night<br>Let ancient wisdom guide your way<br>Three cards, three revelations',
+                questionTitle: 'Please think about your question and enter it:',
+                questionPlaceholder: 'e.g., Will my interview go well? Will my relationship have new developments? Should I change jobs?',
+                startButton: '✨ Start Reading',
+                drawingText: 'Drawing cards for you...',
+                cardsTitle: 'Your Cards',
+                resultTitle: 'Reading Result',
+                adText: 'Unlock More Tarot Readings',
+                detailedAnalysisButton: '📖 View Detailed Analysis',
+                newReadingButton: 'New Reading',
+                analysisTitle: 'Detailed Analysis',
+                analysisSubtitle: 'Explore Tarot Wisdom in Depth',
+                adContent: '📺 Ad Space',
+                adPlaceholder: 'Ad content will be displayed here<br>(AdMob, Google Ads, etc.)',
+                subscriptionTitle: '💎 Upgrade to Premium',
+                subscriptionSubtitle: 'Unlock more features, enjoy ad-free experience',
+                benefits: [
+                    'Ad-free pure experience',
+                    'More tarot card decks',
+                    'Personalized reading history',
+                    'Daily fortune notifications',
+                    'One-on-one consultation with professional readers'
+                ],
+                subscribeMonthly: '💳 Subscribe Now - $9.99/month',
+                subscribeYearly: '💎 Annual Discount - $99.99/year',
+                backButton: '← Back to Home',
+                themeText: 'Dark Mode'
+            },
+            ja: {
+                appTitle: 'タロット占い',
+                appSubtitle: '内なる知恵を探る',
+                welcomeText: '静かな夜に<br>古代の知恵があなたを導く<br>三枚のカード、三つの啓示',
+                questionTitle: '心の中で質問を唱えて、入力してください：',
+                questionPlaceholder: '例：面接はうまくいくでしょうか？恋愛に新しい展開はありますか？転職すべきでしょうか？',
+                startButton: '✨ 占いを始める',
+                drawingText: 'カードを引いています...',
+                cardsTitle: 'あなたのカード',
+                resultTitle: '占い結果',
+                adText: 'より多くのタロット占いを解除',
+                detailedAnalysisButton: '📖 詳細分析を見る',
+                newReadingButton: '新しい占い',
+                analysisTitle: '詳細分析',
+                analysisSubtitle: 'タロットの知恵を深く探る',
+                adContent: '📺 広告スペース',
+                adPlaceholder: '広告コンテンツがここに表示されます<br>(AdMob, Google Ads等)',
+                subscriptionTitle: '💎 Premiumにアップグレード',
+                subscriptionSubtitle: 'より多くの機能を解除、広告なし体験を楽しむ',
+                benefits: [
+                    '広告なしの純粋な体験',
+                    'より多くのタロットカードデッキ',
+                    '個人化された占い履歴',
+                    '毎日の運勢通知',
+                    'プロの占い師との一対一相談'
+                ],
+                subscribeMonthly: '💳 今すぐ購読 - $9.99/月',
+                subscribeYearly: '💎 年間割引 - $99.99/年',
+                backButton: '← ホームに戻る',
+                themeText: 'ダークモード'
+            },
+            ko: {
+                appTitle: '타로 점술',
+                appSubtitle: '내면의 지혜 탐구',
+                welcomeText: '고요한 밤에<br>고대의 지혜가 당신을 인도합니다<br>세 장의 카드, 세 가지 계시',
+                questionTitle: '마음속으로 질문을 되뇌이고 입력하세요:',
+                questionPlaceholder: '예: 면접이 잘 될까요? 연애에 새로운 전개가 있을까요? 직장을 바꿔야 할까요?',
+                startButton: '✨ 점술 시작',
+                drawingText: '카드를 뽑고 있습니다...',
+                cardsTitle: '당신의 카드',
+                resultTitle: '점술 결과',
+                adText: '더 많은 타로 점술 해제',
+                detailedAnalysisButton: '📖 상세 분석 보기',
+                newReadingButton: '새로운 점술',
+                analysisTitle: '상세 분석',
+                analysisSubtitle: '타로의 지혜를 깊이 탐구',
+                adContent: '📺 광고 공간',
+                adPlaceholder: '광고 콘텐츠가 여기에 표시됩니다<br>(AdMob, Google Ads 등)',
+                subscriptionTitle: '💎 Premium으로 업그레이드',
+                subscriptionSubtitle: '더 많은 기능 해제, 광고 없는 경험',
+                benefits: [
+                    '광고 없는 순수한 경험',
+                    '더 많은 타로 카드 덱',
+                    '개인화된 점술 기록',
+                    '일일 운세 알림',
+                    '전문 점술사와의 일대일 상담'
+                ],
+                subscribeMonthly: '💳 지금 구독 - $9.99/월',
+                subscribeYearly: '💎 연간 할인 - $99.99/년',
+                backButton: '← 홈으로 돌아가기',
+                themeText: '다크 모드'
+            },
+            vi: {
+                appTitle: 'Bói Bài Tarot',
+                appSubtitle: 'Khám Phá Trí Tuệ Nội Tâm',
+                welcomeText: 'Trong đêm tĩnh lặng<br>Để trí tuệ cổ xưa dẫn đường cho bạn<br>Ba lá bài, ba điều tiết lộ',
+                questionTitle: 'Hãy nghĩ về câu hỏi của bạn và nhập vào:',
+                questionPlaceholder: 'Ví dụ: Buổi phỏng vấn của tôi có thành công không? Tình cảm của tôi có phát triển mới không? Tôi có nên đổi việc không?',
+                startButton: '✨ Bắt Đầu Bói Bài',
+                drawingText: 'Đang rút bài cho bạn...',
+                cardsTitle: 'Lá Bài Của Bạn',
+                resultTitle: 'Kết Quả Bói Bài',
+                adText: 'Mở Khóa Thêm Bài Tarot',
+                detailedAnalysisButton: '📖 Xem Phân Tích Chi Tiết',
+                newReadingButton: 'Bói Bài Mới',
+                analysisTitle: 'Phân Tích Chi Tiết',
+                analysisSubtitle: 'Khám Phá Sâu Sắc Trí Tuệ Tarot',
+                adContent: '📺 Không Gian Quảng Cáo',
+                adPlaceholder: 'Nội dung quảng cáo sẽ hiển thị ở đây<br>(AdMob, Google Ads, v.v.)',
+                subscriptionTitle: '💎 Nâng Cấp Lên Premium',
+                subscriptionSubtitle: 'Mở khóa thêm tính năng, tận hưởng trải nghiệm không quảng cáo',
+                benefits: [
+                    'Trải nghiệm thuần túy không quảng cáo',
+                    'Nhiều bộ bài tarot hơn',
+                    'Lịch sử đọc bài cá nhân hóa',
+                    'Thông báo vận may hàng ngày',
+                    'Tư vấn một đối một với thầy bói chuyên nghiệp'
+                ],
+                subscribeMonthly: '💳 Đăng Ký Ngay - $9.99/tháng',
+                subscribeYearly: '💎 Giảm Giá Năm - $99.99/năm',
+                backButton: '← Về Trang Chủ',
+                themeText: 'Chế Độ Tối'
+            },
+            id: {
+                appTitle: 'Ramalan Tarot',
+                appSubtitle: 'Jelajahi Kebijaksanaan Batin',
+                welcomeText: 'Di malam yang tenang<br>Biarkan kebijaksanaan kuno membimbing Anda<br>Tiga kartu, tiga wahyu',
+                questionTitle: 'Silakan pikirkan pertanyaan Anda dan masukkan:',
+                questionPlaceholder: 'Contoh: Apakah wawancara saya akan berhasil? Apakah hubungan saya akan berkembang? Haruskah saya pindah kerja?',
+                startButton: '✨ Mulai Ramalan',
+                drawingText: 'Mengambil kartu untuk Anda...',
+                cardsTitle: 'Kartu Anda',
+                resultTitle: 'Hasil Ramalan',
+                adText: 'Buka Lebih Banyak Ramalan Tarot',
+                detailedAnalysisButton: '📖 Lihat Analisis Detail',
+                newReadingButton: 'Ramalan Baru',
+                analysisTitle: 'Analisis Detail',
+                analysisSubtitle: 'Jelajahi Kebijaksanaan Tarot Secara Mendalam',
+                adContent: '📺 Ruang Iklan',
+                adPlaceholder: 'Konten iklan akan ditampilkan di sini<br>(AdMob, Google Ads, dll.)',
+                subscriptionTitle: '💎 Upgrade ke Premium',
+                subscriptionSubtitle: 'Buka lebih banyak fitur, nikmati pengalaman bebas iklan',
+                benefits: [
+                    'Pengalaman murni bebas iklan',
+                    'Lebih banyak dek kartu tarot',
+                    'Riwayat ramalan yang dipersonalisasi',
+                    'Notifikasi keberuntungan harian',
+                    'Konsultasi satu-satu dengan peramal profesional'
+                ],
+                subscribeMonthly: '💳 Berlangganan Sekarang - $9.99/bulan',
+                subscribeYearly: '💎 Diskon Tahunan - $99.99/tahun',
+                backButton: '← Kembali ke Beranda',
+                themeText: 'Mode Gelap'
+            },
+            th: {
+                appTitle: 'การทำนายไพ่ทาโรต์',
+                appSubtitle: 'สำรวจปัญญาภายใน',
+                welcomeText: 'ในคืนที่เงียบสงบ<br>ให้ปัญญาโบราณนำทางคุณ<br>สามใบ, สามการเปิดเผย',
+                questionTitle: 'กรุณาคิดถึงคำถามของคุณและกรอก:',
+                questionPlaceholder: 'เช่น: การสัมภาษณ์ของฉันจะสำเร็จหรือไม่? ความรักของฉันจะมีพัฒนาการใหม่หรือไม่? ฉันควรเปลี่ยนงานหรือไม่?',
+                startButton: '✨ เริ่มทำนาย',
+                drawingText: 'กำลังจั่วไพ่ให้คุณ...',
+                cardsTitle: 'ไพ่ของคุณ',
+                resultTitle: 'ผลการทำนาย',
+                adText: 'ปลดล็อกการทำนายไพ่ทาโรต์เพิ่มเติม',
+                detailedAnalysisButton: '📖 ดูการวิเคราะห์รายละเอียด',
+                newReadingButton: 'ทำนายใหม่',
+                analysisTitle: 'การวิเคราะห์รายละเอียด',
+                analysisSubtitle: 'สำรวจปัญญาไพ่ทาโรต์อย่างลึกซึ้ง',
+                adContent: '📺 พื้นที่โฆษณา',
+                adPlaceholder: 'เนื้อหาโฆษณาจะแสดงที่นี่<br>(AdMob, Google Ads, ฯลฯ)',
+                subscriptionTitle: '💎 อัปเกรดเป็น Premium',
+                subscriptionSubtitle: 'ปลดล็อกฟีเจอร์เพิ่มเติม, เพลิดเพลินกับประสบการณ์ไร้โฆษณา',
+                benefits: [
+                    'ประสบการณ์บริสุทธิ์ไร้โฆษณา',
+                    'สำรับไพ่ทาโรต์เพิ่มเติม',
+                    'ประวัติการทำนายส่วนบุคคล',
+                    'การแจ้งเตือนโชคชะตาประจำวัน',
+                    'การปรึกษาแบบตัวต่อตัวกับนักทำนายมืออาชีพ'
+                ],
+                subscribeMonthly: '💳 สมัครสมาชิกตอนนี้ - $9.99/เดือน',
+                subscribeYearly: '💎 ส่วนลดรายปี - $99.99/ปี',
+                backButton: '← กลับหน้าหลัก',
+                themeText: 'โหมดมืด'
+            }
+        };
+
+        // Theme Toggle Function
+        function toggleTheme() {
+            isLightMode = !isLightMode;
+            const body = document.body;
+            const themeIcon = document.getElementById('themeIcon');
+            const themeText = document.getElementById('themeText');
+            
+            if (isLightMode) {
+                body.classList.add('light-mode');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = '淺色模式';
+            } else {
+                body.classList.remove('light-mode');
+                themeIcon.textContent = '🌙';
+                themeText.textContent = '深色模式';
+            }
+            
+            // Save theme preference
+            localStorage.setItem('theme', isLightMode ? 'light' : 'dark');
+        }
+
+        // Load saved theme
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                isLightMode = true;
+                document.body.classList.add('light-mode');
+                document.getElementById('themeIcon').textContent = '☀️';
+                document.getElementById('themeText').textContent = translations[currentLanguage].themeText;
+            }
+        }
+
+        // Language Functions
+        function toggleLanguageMenu() {
+            const menu = document.getElementById('languageMenu');
+            const selector = document.querySelector('.language-selector');
+            
+            if (menu.classList.contains('show')) {
+                menu.classList.remove('show');
+                selector.classList.remove('open');
+            } else {
+                menu.classList.add('show');
+                selector.classList.add('open');
+            }
+        }
+
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            
+            // Update UI elements
+            updateLanguageUI();
+            
+            // Save language preference
+            localStorage.setItem('language', lang);
+            
+            // Close menu
+            document.getElementById('languageMenu').classList.remove('show');
+            document.querySelector('.language-selector').classList.remove('open');
+            
+            // Update active language option
+            document.querySelectorAll('.language-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        function updateLanguageUI() {
+            const t = translations[currentLanguage];
+            
+            // Update main elements
+            document.getElementById('appTitle').textContent = t.appTitle;
+            document.getElementById('appSubtitle').textContent = t.appSubtitle;
+            document.getElementById('languageText').textContent = getLanguageName(currentLanguage);
+            
+            // Update welcome section
+            const welcomeText = document.querySelector('.welcome-text');
+            if (welcomeText) welcomeText.innerHTML = t.welcomeText;
+            
+            const questionTitle = document.querySelector('.question-title');
+            if (questionTitle) questionTitle.textContent = t.questionTitle;
+            
+            const questionInput = document.getElementById('questionInput');
+            if (questionInput) questionInput.placeholder = t.questionPlaceholder;
+            
+            const startButton = document.querySelector('.draw-button');
+            if (startButton) startButton.innerHTML = t.startButton;
+            
+            // Update other elements as needed
+            updateDynamicElements(t);
+        }
+
+        function getLanguageName(lang) {
+            const names = {
+                'zh': '中文',
+                'en': 'English',
+                'ja': '日本語',
+                'ko': '한국어',
+                'es': 'Español',
+                'fr': 'Français',
+                'de': 'Deutsch',
+                'pt': 'Português',
+                'vi': 'Tiếng Việt',
+                'id': 'Bahasa Indonesia',
+                'th': 'ไทย'
+            };
+            return names[lang] || '中文';
+        }
+
+        function updateDynamicElements(t) {
+            // Update elements that might not exist yet
+            const elements = [
+                { id: 'drawingText', text: t.drawingText },
+                { id: 'cardsTitle', text: t.cardsTitle },
+                { id: 'resultTitle', text: t.resultTitle },
+                { id: 'adText', text: t.adText },
+                { id: 'detailedAnalysisButton', text: t.detailedAnalysisButton },
+                { id: 'newReadingButton', text: t.newReadingButton },
+                { id: 'analysisTitle', text: t.analysisTitle },
+                { id: 'analysisSubtitle', text: t.analysisSubtitle },
+                { id: 'adContent', text: t.adContent },
+                { id: 'subscriptionTitle', text: t.subscriptionTitle },
+                { id: 'backButton', text: t.backButton }
+            ];
+            
+            elements.forEach(element => {
+                const el = document.getElementById(element.id);
+                if (el) {
+                    el.textContent = element.text;
+                }
+            });
+        }
+
+        // Load saved language
+        function loadLanguage() {
+            const savedLanguage = localStorage.getItem('language') || 'zh';
+            currentLanguage = savedLanguage;
+            updateLanguageUI();
+        }
+
+        function startReading() {
+            // 獲取用戶問題
+            const questionInput = document.getElementById('questionInput');
+            userQuestion = questionInput.value.trim();
+            
+            // 檢查是否輸入問題
+            if (!userQuestion) {
+                alert('請先輸入你的問題，這樣塔羅牌才能為你提供更準確的指引。');
+                questionInput.focus();
+                return;
+            }
+            
+            // 隱藏歡迎頁面
+            document.getElementById('welcomeSection').style.display = 'none';
+            
+            // 顯示抽牌動畫
+            document.getElementById('drawingSection').style.display = 'block';
+            
+            // 隨機選擇3張牌
+            const shuffled = [...tarotCards].sort(() => 0.5 - Math.random());
+            selectedCards = shuffled.slice(0, 3);
+            
+            // 2秒後顯示卡片
+            setTimeout(() => {
+                showCards();
+            }, 2000);
+        }
+
+        function showCards() {
+            // 隱藏抽牌動畫
+            document.getElementById('drawingSection').style.display = 'none';
+            
+            // 顯示卡片區域
+            document.getElementById('cardsSection').style.display = 'block';
+            
+            // 生成卡片HTML
+            const cardsContainer = document.getElementById('cardsContainer');
+            cardsContainer.innerHTML = '';
+            
+            selectedCards.forEach((card, index) => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'card';
+                cardElement.innerHTML = `
+                    <div class="card-back">
+                        <div class="card-back-emoji">🔮</div>
+                        <div class="card-back-text">塔羅</div>
+                    </div>
+                    <div class="card-front" style="display: none;">
+                        <div class="card-emoji">${card.image}</div>
+                        <div class="card-name">${card.name}</div>
+                        <div class="card-meaning">${card.meaning}</div>
+                    </div>
+                `;
+                
+                cardsContainer.appendChild(cardElement);
+                
+                // 延遲翻牌效果
+                setTimeout(() => {
+                    cardElement.classList.add('revealed');
+                    cardElement.querySelector('.card-back').style.display = 'none';
+                    cardElement.querySelector('.card-front').style.display = 'flex';
+                    revealedCards.push(index);
+                    
+                    // 所有牌翻開後生成解讀
+                    if (revealedCards.length === 3) {
+                        setTimeout(() => {
+                            generateReading();
+                        }, 1000);
+                    }
+                }, index * 500);
+            });
+        }
+
+        function generateReading() {
+            // 隱藏卡片區域
+            document.getElementById('cardsSection').style.display = 'none';
+            
+            // 顯示結果區域
+            document.getElementById('resultSection').style.display = 'block';
+            document.getElementById('resultSection').classList.add('fade-in');
+            
+            // 生成解讀
+            const reading = generateFallbackReading(selectedCards);
+            document.getElementById('resultText').textContent = reading;
+        }
+
+        function generateFallbackReading(cards) {
+            const positions = ['過去', '現在', '未來'];
+            
+            // 根據用戶問題生成個性化解讀
+            let personalizedReading = '';
+            
+            // 分析問題類型
+            const questionType = analyzeQuestionType(userQuestion);
+            
+            personalizedReading = `關於你的問題「${userQuestion}」，塔羅牌為你揭示了以下指引：
+
+【${positions[0]}】${cards[0].name} - ${cards[0].meaning}
+${cards[0].description}
+這張牌告訴我們，過去的經歷如同${cards[0].element}元素般，為你的人生奠定了基礎。在面對你的問題時，過去的經驗將成為重要的參考。
+
+【${positions[1]}】${cards[1].name} - ${cards[1].meaning}
+${cards[1].description}
+當下的你正處於${cards[1].element}元素的影響下，這是一個重要的轉折點。對於你的問題，現在正是需要${getActionAdvice(cards[1], questionType)}的時刻。
+
+【${positions[2]}】${cards[2].name} - ${cards[2].meaning}
+${cards[2].description}
+未來將由${cards[2].element}元素主導，預示著新的可能性正在展開。關於你的問題，未來將朝著${getFutureDirection(cards[2], questionType)}的方向發展。
+
+${getPersonalizedAdvice(cards, questionType)}
+
+願這三張牌為你帶來智慧與勇氣，在人生的旅途中找到屬於自己的光芒。`;
+            
+            return personalizedReading;
+        }
+
+        function analyzeQuestionType(question) {
+            const questionLower = question.toLowerCase();
+            
+            if (questionLower.includes('面試') || questionLower.includes('工作') || questionLower.includes('職場') || questionLower.includes('事業')) {
+                return 'career';
+            } else if (questionLower.includes('感情') || questionLower.includes('愛情') || questionLower.includes('戀愛') || questionLower.includes('伴侶')) {
+                return 'love';
+            } else if (questionLower.includes('金錢') || questionLower.includes('財務') || questionLower.includes('投資') || questionLower.includes('財運')) {
+                return 'finance';
+            } else if (questionLower.includes('健康') || questionLower.includes('身體') || questionLower.includes('疾病')) {
+                return 'health';
+            } else if (questionLower.includes('學習') || questionLower.includes('考試') || questionLower.includes('教育')) {
+                return 'education';
+            } else {
+                return 'general';
+            }
+        }
+
+        function getActionAdvice(card, questionType) {
+            const adviceMap = {
+                'career': {
+                    '愚者': '勇敢嘗試新的機會',
+                    '魔術師': '展現你的專業技能',
+                    '女祭司': '相信你的直覺判斷',
+                    '皇后': '發揮你的創造力',
+                    '皇帝': '建立權威和領導力',
+                    '教皇': '尋求專業指導',
+                    '戀人': '做出明智的選擇',
+                    '戰車': '保持決心和毅力',
+                    '力量': '用溫柔的方式處理問題',
+                    '隱者': '深入思考和分析',
+                    '命運之輪': '順應變化',
+                    '正義': '保持公平和平衡',
+                    '倒吊人': '換個角度思考',
+                    '死神': '接受轉變',
+                    '節制': '保持耐心和平衡',
+                    '惡魔': '避免誘惑',
+                    '塔': '準備迎接變化',
+                    '星星': '保持希望',
+                    '月亮': '注意潛在問題',
+                    '太陽': '積極樂觀',
+                    '審判': '重新評估',
+                    '世界': '完成目標'
+                },
+                'love': {
+                    '愚者': '勇敢表達感情',
+                    '魔術師': '主動創造機會',
+                    '女祭司': '傾聽內心聲音',
+                    '皇后': '展現溫柔魅力',
+                    '皇帝': '承擔責任',
+                    '教皇': '尋求長輩建議',
+                    '戀人': '做出愛的選擇',
+                    '戰車': '追求真愛',
+                    '力量': '用愛化解矛盾',
+                    '隱者': '獨處思考',
+                    '命運之輪': '順其自然',
+                    '正義': '公平對待',
+                    '倒吊人': '為愛犧牲',
+                    '死神': '結束舊情',
+                    '節制': '平衡感情',
+                    '惡魔': '避免感情陷阱',
+                    '塔': '打破隔閡',
+                    '星星': '保持希望',
+                    '月亮': '注意感情幻象',
+                    '太陽': '享受愛情',
+                    '審判': '重新開始',
+                    '世界': '收穫愛情'
+                }
+            };
+            
+            return adviceMap[questionType]?.[card.name] || '保持積極態度';
+        }
+
+        function getFutureDirection(card, questionType) {
+            const directionMap = {
+                'career': {
+                    '愚者': '充滿可能性的新開始',
+                    '魔術師': '技能得到認可',
+                    '女祭司': '直覺指引成功',
+                    '皇后': '創造性成就',
+                    '皇帝': '領導地位',
+                    '教皇': '專業認可',
+                    '戀人': '明智選擇帶來成功',
+                    '戰車': '目標達成',
+                    '力量': '內在力量展現',
+                    '隱者': '智慧指引',
+                    '命運之輪': '好運降臨',
+                    '正義': '公平回報',
+                    '倒吊人': '新的視角',
+                    '死神': '職業轉換',
+                    '節制': '穩步發展',
+                    '惡魔': '需要警惕',
+                    '塔': '重大突破',
+                    '星星': '希望實現',
+                    '月亮': '需要謹慎',
+                    '太陽': '光明前景',
+                    '審判': '重新評估',
+                    '世界': '圓滿成功'
+                },
+                'love': {
+                    '愚者': '純真的新戀情',
+                    '魔術師': '主動創造機會',
+                    '女祭司': '深層的情感連接',
+                    '皇后': '豐盛的感情生活',
+                    '皇帝': '穩定的關係',
+                    '教皇': '傳統的承諾',
+                    '戀人': '完美的結合',
+                    '戰車': '感情的勝利',
+                    '力量': '溫柔的掌控',
+                    '隱者': '內心的平靜',
+                    '命運之輪': '感情的轉機',
+                    '正義': '公平的關係',
+                    '倒吊人': '為愛犧牲',
+                    '死神': '感情的轉變',
+                    '節制': '平衡的關係',
+                    '惡魔': '感情的考驗',
+                    '塔': '感情的突破',
+                    '星星': '希望與夢想',
+                    '月亮': '感情的迷霧',
+                    '太陽': '快樂的愛情',
+                    '審判': '感情的重新開始',
+                    '世界': '圓滿的愛情'
+                }
+            };
+            
+            return directionMap[questionType]?.[card.name] || '積極正面的發展';
+        }
+
+        function getPersonalizedAdvice(cards, questionType) {
+            const advice = {
+                'career': '在職場上，記住要相信自己的能力，同時也要保持謙遜和學習的態度。每一次挑戰都是成長的機會。',
+                'love': '在感情中，真誠和溝通是最重要的。不要害怕表達自己的感受，也要學會傾聽對方的心聲。',
+                'finance': '在財務方面，要保持理性和謹慎。投資要有計劃，消費要有節制，財富需要時間積累。',
+                'health': '健康是最大的財富。要注意身體的信號，保持規律的生活作息，適度運動，保持心情愉快。',
+                'education': '學習是一個持續的過程。保持好奇心，勇於探索新知識，每一次學習都是對未來的投資。',
+                'general': '無論面對什麼問題，都要保持積極的心態。相信自己的能力，同時也要有耐心等待時機的成熟。'
+            };
+            
+            return advice[questionType] || advice['general'];
+        }
+
+        function handleAdClick() {
+            alert('感謝你的點擊！這裡可以跳轉到付費版本或更多功能。');
+        }
+
+        function showDetailedAnalysis() {
+            // 隱藏主頁面
+            document.querySelector('.container').style.display = 'none';
+            
+            // 顯示詳細解析頁面
+            document.getElementById('analysisPage').style.display = 'block';
+            
+            // 生成詳細解析內容
+            generateDetailedAnalysis();
+        }
+
+        function generateDetailedAnalysis() {
+            const detailedText = document.getElementById('detailedAnalysisText');
+            
+            const detailedAnalysis = `
+                <h4 style="color: #FFD700; margin-bottom: 15px;">🎯 針對你的問題：「${userQuestion}」</h4>
+                
+                <div style="margin-bottom: 25px;">
+                    <h5 style="color: #b8c5d1; margin-bottom: 10px;">📚 牌面深度解析</h5>
+                    <p style="line-height: 1.8; margin-bottom: 15px;">
+                        這三張塔羅牌不僅代表了時間的流轉，更反映了你內心深處的渴望與恐懼。
+                        每一張牌都承載著古老的智慧，為你的問題提供多層次的指引。
+                    </p>
+                </div>
+
+                <div style="margin-bottom: 25px;">
+                    <h5 style="color: #b8c5d1; margin-bottom: 10px;">🔍 牌面組合分析</h5>
+                    <p style="line-height: 1.8; margin-bottom: 15px;">
+                        <strong>${selectedCards[0].name}</strong> 與 <strong>${selectedCards[1].name}</strong> 的結合，
+                        暗示了從過去到現在的轉變過程。而 <strong>${selectedCards[2].name}</strong> 則預示了未來的可能性。
+                        這種組合反映了你問題的核心：如何在變化中找到平衡。
+                    </p>
+                </div>
+
+                <div style="margin-bottom: 25px;">
+                    <h5 style="color: #b8c5d1; margin-bottom: 10px;">💡 實用建議</h5>
+                    <ul style="line-height: 1.8; padding-left: 20px;">
+                        <li>保持開放的心態，接受新的可能性</li>
+                        <li>相信自己的直覺，但也要理性分析</li>
+                        <li>在做出決定前，考慮所有相關因素</li>
+                        <li>記住，每一次選擇都是成長的機會</li>
+                    </ul>
+                </div>
+
+                <div style="margin-bottom: 25px;">
+                    <h5 style="color: #b8c5d1; margin-bottom: 10px;">🌟 心靈指引</h5>
+                    <p style="line-height: 1.8; font-style: italic;">
+                        "在人生的十字路口，塔羅牌不僅是預測未來的工具，更是照亮內心深處的明燈。
+                        它們提醒我們，真正的答案往往就在我們心中，只是需要勇氣去發現和相信。"
+                    </p>
+                </div>
+            `;
+            
+            detailedText.innerHTML = detailedAnalysis;
+        }
+
+        function handleSubscription() {
+            alert('感謝你的興趣！這裡將跳轉到支付頁面進行訂閱。\n\n訂閱後您將享受：\n- 無廣告體驗\n- 更多塔羅牌牌組\n- 個人化解讀記錄\n- 每日運勢推送');
+        }
+
+        function backToMain() {
+            // 隱藏詳細解析頁面
+            document.getElementById('analysisPage').style.display = 'none';
+            
+            // 顯示主頁面
+            document.querySelector('.container').style.display = 'block';
+        }
+
+        function resetApp() {
+            // 重置所有狀態
+            selectedCards = [];
+            revealedCards = [];
+            userQuestion = '';
+            
+            // 清空問題輸入框
+            document.getElementById('questionInput').value = '';
+            
+            // 隱藏所有區域
+            document.getElementById('drawingSection').style.display = 'none';
+            document.getElementById('cardsSection').style.display = 'none';
+            document.getElementById('resultSection').style.display = 'none';
+            
+            // 顯示歡迎頁面
+            document.getElementById('welcomeSection').style.display = 'block';
+        }
+
+        // 頁面加載完成後的初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('塔羅占卜應用已加載完成！');
+            loadLanguage(); // 載入保存的語言設定
+            loadTheme(); // 載入保存的主題設定
+        });
+
+        // 點擊外部關閉語言菜單
+        document.addEventListener('click', function(event) {
+            const languageSelector = document.querySelector('.language-selector');
+            const languageMenu = document.getElementById('languageMenu');
+            
+            if (!languageSelector.contains(event.target)) {
+                languageMenu.classList.remove('show');
+                languageSelector.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>
